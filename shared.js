@@ -6,8 +6,8 @@
 var FCD = (function () {
   var C = {
     title: 'FC다움 활용사례 콘테스트',
-    deadline: '2026-12-18T18:00:00+09:00',
-    deadlineLabel: '12.18(금) 18:00',
+    deadline: '2026-12-22T00:00:00+09:00', // 12.21(월) 23:59까지 접수 (22일 0시 정각에 마감)
+    deadlineLabel: '12.21(월) 23:59',
     announceLabel: '12.24(목)',
     retentionLabel: '2027년 2월 28일',
     maxFiles: 30,
@@ -236,7 +236,7 @@ var FCD = (function () {
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + navy + ';font-family:Pretendard,\'Malgun Gothic\',\'Apple SD Gothic Neo\',sans-serif">' +
       '<tr><td align="center" style="padding:36px 14px">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">' +
-      '<tr><td align="center" style="padding-bottom:22px;color:' + gold + ';font-size:12px;font-weight:700;letter-spacing:.3em">✦ 2026 CHRISTMAS ✦</td></tr>' +
+      '<tr><td align="center" style="padding-bottom:22px;color:' + gold + ';font-size:12px;font-weight:700;letter-spacing:.3em">✦ 2026 FCDAUM CONTEST ✦</td></tr>' +
       '<tr><td style="background:' + card + ';border:1px solid rgba(226,178,74,.45);border-radius:18px;padding:34px 28px">' +
       '<div style="font-size:13px;color:' + gold + ';font-weight:700">FC다움 활용사례 콘테스트</div>' +
       '<div style="font-family:\'Noto Serif KR\',\'Nanum Myeongjo\',Batang,serif;font-size:26px;font-weight:900;color:' + ivory + ';margin-top:8px;line-height:1.35">' + head + '</div>' +
@@ -248,7 +248,7 @@ var FCD = (function () {
       '접수 마감 ' + C.deadlineLabel + ' 전까지 이 버튼으로 몇 번이든 수정할 수 있어요.<br>본인 전용 링크이니 다른 사람에게 전달하지 마세요.</div>' +
       '</td></tr>' +
       '<tr><td style="padding:22px 8px 0;font-size:13px;color:rgba(255,246,229,.55);line-height:1.7;text-align:center">' +
-      '수상작 발표 ' + C.announceLabel + ' 크리스마스이브 · 최우수작은 2027 FC다움 어워즈 무대에서 소개합니다.<br>' +
+      '수상작 발표는 ' + C.announceLabel + ' 크리스마스 이브에 공개됩니다.<br>' +
       '이 메일은 응모 시 입력하신 주소로 발송된 발신 전용 메일입니다.</td></tr>' +
       '</table></td></tr></table></body></html>';
   }
