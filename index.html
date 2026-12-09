@@ -201,7 +201,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
 
 /* ---------- 응모 흐름 ---------- */
 .flow-wrap{max-width:760px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:1}
-.flow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 0}
+.flow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 0;margin-bottom:32px}
 .flow-head .brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif KR",serif;font-weight:700;font-size:16px;color:var(--gold2)}
 .flow-head .brand img{height:24px}
 .flow-head .brand span{padding-left:10px;border-left:1px solid rgba(255,246,229,.25);line-height:1.2}
@@ -271,6 +271,32 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
 .opt .side small{font-size:13px;color:var(--ivory3);max-width:200px}
 .opt.is-done{border-color:rgba(120,220,160,.35)}
 
+/* 한 화면 응모: 부문 고르기 */
+.sect.first{margin-top:22px}
+.catpick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.catpick .pk{position:relative;display:block;text-align:left;border:1.5px solid rgba(255,246,229,.2);border-radius:16px;padding:16px 18px 16px 50px;
+  background:rgba(255,246,229,.04);transition:border-color .15s,background .15s;cursor:pointer;width:100%}
+.catpick .pk.ai{--acc:var(--ice)} .catpick .pk.fc{--acc:var(--gold)}
+.catpick .pk:hover{border-color:var(--acc)}
+.catpick .pk::before{content:"";position:absolute;left:18px;top:19px;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,246,229,.4)}
+.catpick .pk.on{border-color:var(--acc);background:rgba(255,246,229,.09);box-shadow:0 0 0 3px rgba(226,178,74,.12)}
+.catpick .pk.on::before{border-color:var(--acc);background:radial-gradient(circle,var(--acc) 0 5px,transparent 6px)}
+.catpick .pk .cat-no{font-size:12px;padding:2px 9px}
+.catpick .pk.ai .cat-no{color:#032031;background:var(--ice)} .catpick .pk.fc .cat-no{color:#2A1C00;background:var(--gold)}
+.catpick .pk b{display:block;font-size:17.5px;font-weight:800;margin-top:6px;line-height:1.35}
+.catpick .pk small{display:block;font-size:13.5px;color:var(--ivory2);margin-top:3px;line-height:1.5}
+.catpick .pk .tg{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--gold2)}
+.catpick .pk .state{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:12px;font-weight:800;color:#9EF0BF;vertical-align:1px}
+.catpick .pk .state svg{width:12px;height:12px}
+.catpick .pk:disabled{cursor:default;opacity:.55}
+.catpick .pk.on:disabled{opacity:1}
+.invalid .catpick .pk{border-color:var(--err)}
+.exists{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(120,220,160,.08);border:1px solid rgba(120,220,160,.4);font-size:15px;
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.exists .btn{padding:10px 16px;font-size:14.5px}
+.q-empty{margin-top:16px;padding:18px;border-radius:14px;border:1.5px dashed rgba(255,246,229,.2);color:var(--ivory3);font-size:15px;text-align:center}
+.input[readonly]{opacity:.7;cursor:default}
+
 /* 작성 폼 */
 .form-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .form-top .meta{font-size:14px;color:var(--ivory3);margin-top:8px}
@@ -289,6 +315,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
 .drop b{font-size:15.5px}
 .drop span{font-size:13px;color:var(--ivory3)}
 .drop input{display:none}
+.up-must{margin-top:10px;font-size:14.5px;font-weight:700;color:var(--gold2)}
 .thumbs{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:12px}
 .thumbs li{position:relative;border-radius:12px;overflow:hidden;background:rgba(255,246,229,.06);border:1px solid rgba(255,246,229,.14);aspect-ratio:1/1}
 .thumbs img{display:block;width:100%;height:100%;object-fit:cover}
@@ -380,10 +407,12 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
   .cta{padding:18px 26px;font-size:18px;width:100%}
   .final h2{font-size:25px}
   .flow-wrap{padding:0 16px 64px}
+  .flow-head{margin-bottom:22px}
   .panel{padding:28px 20px 26px;border-radius:20px}
   .panel h2{font-size:24px}
   .stepper li span{display:none}
   .row2{grid-template-columns:1fr}
+  .catpick{grid-template-columns:1fr}
   .opt{grid-template-columns:1fr}
   .opt .side{align-items:stretch;text-align:left}
   .opt .side small{max-width:none}
@@ -605,31 +634,11 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     <div class="brand"><img src="assets/logo_alpha.png" alt="FC다움"><span>활용사례 콘테스트</span></div>
     <button class="home-btn js-home" type="button">처음으로</button>
   </div>
-  <ol class="stepper" id="stepper">
+  <ol class="stepper" id="stepper" hidden>
     <li data-s="email"><i>1</i><span>이메일</span></li><li class="bar" aria-hidden="true"></li>
     <li data-s="cat"><i>2</i><span>부문 선택</span></li><li class="bar" aria-hidden="true"></li>
     <li data-s="form"><i>3</i><span>작성·제출</span></li>
   </ol>
-
-  <!-- 1. 이메일 -->
-  <section id="s-email" class="panel step" hidden>
-    <h2>수정 링크를 받을<br><em>이메일</em>을 알려 주세요</h2>
-    <div class="purpose">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      <span><b>행사 기간 동안 자유롭게 수정할 링크를 보내드립니다.</b><br>응모를 마치면 이 주소로 접수 안내 메일과 수정 버튼이 함께 가요.</span>
-    </div>
-    <form id="email-form" novalidate>
-      <div class="field" id="fld-email">
-        <label for="f-email">이메일 주소<span class="req">*</span></label>
-        <input class="input" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="name@brand.co.kr" maxlength="120">
-        <p class="err" id="err-email"></p>
-      </div>
-      <div class="actions">
-        <button class="btn" type="submit">다음
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </form>
-  </section>
 
   <!-- 2. 부문 선택 -->
   <section id="s-cat" class="panel step" hidden>
@@ -637,7 +646,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     <p class="who-line" id="cat-who"></p>
     <div class="choice" id="cat-list"></div>
     <div class="actions" style="justify-content:flex-start">
-      <button class="btn ghost js-back-email" type="button">이메일 다시 입력</button>
+      <button class="btn ghost js-back-email" type="button">다른 이메일로 응모하기</button>
     </div>
   </section>
 
@@ -646,14 +655,27 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     <form id="entry-form" novalidate>
       <div class="form-top">
         <div>
-          <span class="cat-no" id="form-tag"></span>
-          <h2 id="form-title" style="margin-top:12px"></h2>
+          <h2 id="form-title">응모서 작성</h2>
           <p class="meta" id="form-meta"></p>
         </div>
       </div>
 
+      <div class="sect first">
+        <div class="sect-title">응모 부문</div>
+        <div class="field" id="fld-cat" style="margin-top:16px">
+          <div class="catpick" id="cat-pick" role="radiogroup" aria-label="응모 부문"></div>
+          <p class="err" id="err-cat"></p>
+        </div>
+        <div class="exists" id="cat-exists" hidden></div>
+      </div>
+
       <div class="sect">
         <div class="sect-title">기본 정보</div>
+        <div class="field" id="fld-email">
+          <label for="f-email">이메일<span class="req">*</span><span class="help">접수 안내 메일과 마감 전까지 고칠 수 있는 수정 링크를 이 주소로 보내드려요.</span></label>
+          <input class="input" id="f-email" type="email" inputmode="email" autocomplete="email" placeholder="name@brand.co.kr" maxlength="120">
+          <p class="err" id="err-email"></p>
+        </div>
         <div class="field" id="fld-brand">
           <label for="f-brand">브랜드명<span class="req">*</span></label>
           <input class="input" id="f-brand" maxlength="50" autocomplete="organization" placeholder="예) 다움치킨">
@@ -675,6 +697,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
 
       <div class="sect">
         <div class="sect-title">응모 작성하기</div>
+        <p class="q-empty" id="q-empty">위에서 응모 부문을 고르면 질문이 나타나요.</p>
         <div id="questions"></div>
       </div>
 
@@ -721,7 +744,8 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
   var ICON_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>';
 
   var S = { session: null, email: '', verified: false, status: {}, cat: null, entryNo: null, files: [], dirty: false, seq: 0, last: null,
-    submitting: false, reqId: null };
+    submitting: false, reqId: null,
+    ans: { A: null, B: null }, filesBy: { A: [], B: [] }, startP: null, startEmail: '' };
 
   /* ---------------- API (통신은 api.js) ---------------- */
   function api(action, payload) { return FCDApi.call(action, payload); }
@@ -766,28 +790,37 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     return true;
   }
 
-  /* ---------------- 1. 이메일 ---------------- */
-  function goEmail() {
-    if (FCD.isClosed()) { toast('접수가 마감되었어요.', true); return; }
-    show('flow', 'email');
-    if (S.email) $('#f-email').value = S.email;
-    setTimeout(function () { $('#f-email').focus(); }, 50);
+  /* ---------------- 이메일 → 세션 (한 화면 응모: 화면 뒤에서 조용히 확인) ---------------- */
+  function emailVal() { return FCD.trim($('#f-email').value).toLowerCase(); }
+  /* 입력한 이메일로 세션을 준비. 이메일이 바뀌면 새 세션을 받고, 이미 올린 첨부는 새 세션으로 다시 올림 */
+  function ensureSession() {
+    if (S.verified) return S.session ? Promise.resolve() : Promise.reject({ error: '세션이 만료되었어요. 메일의 수정 링크로 다시 들어와 주세요.', code: 'SESSION' });
+    var email = emailVal();
+    if (!FCD.isEmail(email)) return Promise.reject({ error: '이메일 주소를 정확히 입력해 주세요.', code: 'NOEMAIL' });
+    if (S.session && S.email === email) return Promise.resolve();
+    if (S.startP && S.startEmail === email) return S.startP;
+    S.startEmail = email;
+    var p = S.startP = api('start', { email: email }).then(function (r) {
+      if (S.startP !== p) return;
+      var changed = !!S.session;
+      S.session = r.session; S.email = r.email; S.status = r.status || {};
+      if (changed) reuploadAll();
+      migrateOldDraft();
+      renderPicker(); updateExists();
+    }).then(function () { if (S.startP === p) S.startP = null; }, function (e) { if (S.startP === p) S.startP = null; throw e; });
+    return p;
   }
-  $('#email-form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var email = FCD.trim($('#f-email').value).toLowerCase();
-    var box = $('#fld-email');
-    if (!FCD.isEmail(email)) { $('#err-email').textContent = '이메일 주소를 정확히 입력해 주세요.'; box.classList.add('invalid'); return; }
-    box.classList.remove('invalid');
-    if (S.verified && email === S.email) { renderCats(); show('flow', 'cat'); return; }
-    if (S.starting) return;
-    S.starting = true;
-    busy(true, '응모 내역을 확인하고 있어요');
-    api('start', { email: email }).then(function (r) {
-      S.session = r.session; S.email = r.email; S.verified = false; S.status = r.status || {};
-      renderCats(); show('flow', 'cat');
-    }).catch(function (e) { toast(errMsg(e), true); }).then(function () { S.starting = false; busy(false); });
-  });
+  function checkEmailQuiet() {
+    if (S.verified || !FCD.isEmail(emailVal())) return;
+    ensureSession().then(pump, function (e) { if (e && e.code !== 'NOEMAIL') toast(errMsg(e), true); });
+  }
+  function reuploadAll() {
+    ['A', 'B'].forEach(function (c) {
+      var list = c === S.cat ? S.files : S.filesBy[c];
+      list.forEach(function (f) { if (f.state === 'ok' && f.raw) { f.state = 'wait'; f.id = null; f.pct = 0; } });
+    });
+    renderFiles(); pump();
+  }
 
   /* ---------------- 2. 부문 선택 ---------------- */
   function renderCats() {
@@ -822,40 +855,44 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     }
   });
   $('.js-back-email').addEventListener('click', function () {
-    S.verified = false; S.session = null; S.status = {}; goEmail();
+    S.verified = false; S.session = null; S.email = ''; S.status = {}; $('#f-email').value = ''; startNew();
   });
 
-  /* ---------------- 3. 작성 폼 ---------------- */
-  function draftKey() { return 'fcd-draft:' + S.email + ':' + S.cat; }
+  /* ---------------- 3. 작성 폼 (부문·이메일·작성 한 화면) ---------------- */
+  var DRAFT_KEY = 'fcd-draft-v2';
+  function readDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null') || {}; } catch (e) { return {}; } }
   function saveDraft() {
-    if (S.entryNo) return;
-    try { localStorage.setItem(draftKey(), JSON.stringify(collect())); } catch (e) {}
+    if (S.entryNo || S.verified) return;
+    var d = collect(), dr = readDraft(), answers = dr.answers || {};
+    ['A', 'B'].forEach(function (c) { if (S.ans[c]) answers[c] = S.ans[c]; });
+    if (S.cat) answers[S.cat] = d.answers;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ email: $('#f-email').value, cat: S.cat, brand: d.brand, name: d.name, phone: d.phone,
+        consents: d.consents, answers: answers }));
+    } catch (e) {}
   }
-  function loadDraft() { try { return JSON.parse(localStorage.getItem(draftKey()) || 'null'); } catch (e) { return null; } }
-  function clearDraft() { try { localStorage.removeItem(draftKey()); } catch (e) {} }
+  function clearDraft(cat) {
+    var dr = readDraft();
+    if (dr.answers) delete dr.answers[cat];
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(dr)); localStorage.removeItem('fcd-draft:' + S.email + ':' + cat); } catch (e) {}
+  }
+  /* 예전 방식(이메일별) 임시 저장이 있으면 비어 있는 부문에 불러옴 */
+  function migrateOldDraft() {
+    if (S.entryNo || !S.email) return;
+    var used = false;
+    ['A', 'B'].forEach(function (c) {
+      var old; try { old = JSON.parse(localStorage.getItem('fcd-draft:' + S.email + ':' + c) || 'null'); } catch (e) { old = null; }
+      if (!old) return;
+      var cur = c === S.cat ? collectAnswers() : S.ans[c];
+      if (hasText(cur)) return;
+      if (c === S.cat) fillAnswers(old.answers); else S.ans[c] = old.answers || null;
+      if (!FCD.trim($('#f-brand').value) && !FCD.trim($('#f-name').value)) fillBase(old);
+      used = true;
+    });
+    if (used) { toast('작성하던 내용을 불러왔어요. (첨부 파일은 다시 올려 주세요)'); saveDraft(); }
+  }
 
-  function buildForm(cat) {
-    var c = C.categories[cat];
-    $('#form-tag').textContent = c.tag; $('#form-tag').className = 'cat-no'; $('#form-tag').style.cssText = cat === 'A' ? 'background:var(--ice);color:#032031' : 'background:var(--gold);color:#2A1C00';
-    $('#form-title').textContent = c.name;
-    var up =
-      '<div class="field" id="fld-files"><div class="flabel">첨부 파일<span class="help">화면 캡처, 결과 자료 등 응모 내용을 보여 줄 파일을 올려 주세요.</span></div>' +
-        '<label class="drop" id="drop"><input type="file" id="f-files" multiple accept=".' + C.exts.join(',.') + ',image/*,application/pdf">' + ICON_UP +
-        '<b>파일 선택 또는 여기로 끌어다 놓기</b><span>이미지(png, jpg, gif 등)·PDF · 최대 ' + C.maxFiles + '개 · 파일당 ' + C.maxFileMB + 'MB · 합계 ' + C.maxTotalMB + 'MB</span></label>' +
-        '<ul class="thumbs" id="thumbs"></ul><p class="up-meta" id="up-meta"></p>' +
-        '<div class="tip" style="margin-top:12px">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>' +
-        '<span>화면 캡처와 AI 예시 자료는 <b>개인정보와 대외비를 가리거나 가상 데이터로 바꾼 뒤</b> 첨부해 주세요.</span></div>' +
-        '<p class="err" id="err-files"></p></div>';
-    $('#questions').innerHTML = c.questions.map(function (q, i) {
-      return '<div class="field" id="fld-' + q.id + '">' +
-        '<label for="f-' + q.id + '"><span class="qno">Q' + (i + 1) + '</span>' + FCD.esc(q.label) + (q.textOptional ? '' : '<span class="req">*</span>') +
-        (q.help ? '<span class="help">' + FCD.esc(q.help) + '</span>' : '') + '</label>' +
-        '<textarea class="textarea js-text" id="f-' + q.id + '" data-q="' + q.id + '" maxlength="' + C.maxText + '" placeholder="' + FCD.esc(q.ph || '') + '"></textarea>' +
-        '<p class="counter" id="cnt-' + q.id + '">0 / ' + C.maxText.toLocaleString() + '</p>' +
-        '<p class="err" id="err-' + q.id + '"></p></div>';
-    }).join('') + up;
-
+  function buildConsents() {
     var cs = C.consents;
     function yesNo(name) {
       return '<div class="radios"><label><input type="radio" name="' + name + '" value="true"><span>동의함</span></label>' +
@@ -875,7 +912,140 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
       '<div class="consent"><div class="ctitle"><span class="badge">선택</span>' + cs.disclose.title + '</div>' + yesNo('disclose') + '</div>' +
       '<div class="consent"><div class="ctitle"><span class="badge">선택</span>' + cs.awards.title + '</div>' +
         '<p class="cnote">' + cs.awards.note + '</p>' + checkBox('c-awards', '네, 확인했습니다.') + '</div>';
+  }
+
+  function buildQuestions(cat) {
+    $('#q-empty').hidden = !!cat;
+    if (!cat) { $('#questions').innerHTML = ''; return; }
+    var c = C.categories[cat];
+    var up =
+      '<div class="field" id="fld-files"><div class="flabel">첨부 파일<span class="help">화면 캡처, 결과 자료 등 응모 내용을 보여 줄 파일을 올려 주세요.</span></div>' +
+        '<label class="drop" id="drop"><input type="file" id="f-files" multiple accept=".' + C.exts.join(',.') + ',image/*,application/pdf">' + ICON_UP +
+        '<b>파일 선택 또는 여기로 끌어다 놓기</b><span>이미지(png, jpg, gif 등)·PDF · 최대 ' + C.maxFiles + '개 · 파일당 ' + C.maxFileMB + 'MB · 합계 ' + C.maxTotalMB + 'MB</span></label>' +
+        '<p class="up-must">* 첨부된 파일이 있을 경우 수상 가능성이 매우 큽니다. 꼭 첨부 파일을 올려 주세요!</p>' +
+        '<ul class="thumbs" id="thumbs"></ul><p class="up-meta" id="up-meta"></p>' +
+        '<div class="tip" style="margin-top:12px">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>' +
+        '<span>화면 캡처와 AI 예시 자료는 <b>개인정보와 대외비를 가리거나 가상 데이터로 바꾼 뒤</b> 첨부해 주세요.</span></div>' +
+        '<p class="err" id="err-files"></p></div>';
+    $('#questions').innerHTML = c.questions.map(function (q, i) {
+      return '<div class="field" id="fld-' + q.id + '">' +
+        '<label for="f-' + q.id + '"><span class="qno">Q' + (i + 1) + '</span>' + FCD.esc(q.label) + (q.textOptional ? '' : '<span class="req">*</span>') +
+        (q.help ? '<span class="help">' + FCD.esc(q.help) + '</span>' : '') + '</label>' +
+        '<textarea class="textarea js-text" id="f-' + q.id + '" data-q="' + q.id + '" maxlength="' + C.maxText + '" placeholder="' + FCD.esc(q.ph || '') + '"></textarea>' +
+        '<p class="counter" id="cnt-' + q.id + '">0 / ' + C.maxText.toLocaleString() + '</p>' +
+        '<p class="err" id="err-' + q.id + '"></p></div>';
+    }).join('') + up;
+
     bindUploader();
+  }
+
+  function renderPicker() {
+    $('#cat-pick').innerHTML = ['A', 'B'].map(function (code) {
+      var c = C.categories[code], st = S.status[code] || {}, on = S.cat === code;
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="pk ' + c.key + (on ? ' on' : '') + '" data-cat="' + code + '"' +
+        '>' +
+        '<span class="cat-no">' + c.tag + '</span>' + (st.submitted ? '<span class="state">' + ICON_DONE + '응모완료</span>' : '') +
+        '<b>' + c.name + '</b><small>' + c.desc + '</small>' + (c.target ? '<span class="tg">' + c.target + '</span>' : '') + '</button>';
+    }).join('');
+  }
+  /* 이 이메일로 이미 응모한 부문을 골랐을 때 */
+  function updateExists() {
+    var box = $('#cat-exists'), st = (S.cat && S.status[S.cat]) || {};
+    var blocked = !!st.submitted && !S.entryNo;
+    box.hidden = !blocked;
+    if (blocked) {
+      box.innerHTML = '<span><b>' + FCD.esc(S.email) + '</b>(으)로 이미 응모한 부문이에요.<br>메일로 받은 수정 링크에서 고칠 수 있어요.</span>' +
+        (S.verified ? '' : '<button class="btn ghost js-resend" type="button">수정 링크 다시 받기</button>');
+    }
+    $('#submit-btn').disabled = blocked;
+  }
+  $('#cat-exists').addEventListener('click', function (ev) {
+    var rs = ev.target.closest('.js-resend'); if (!rs) return;
+    rs.disabled = true;
+    api('resend', { email: S.email }).then(function () {
+      toast(S.email + '로 수정 링크를 보냈어요. 메일함을 확인해 주세요.');
+    }).catch(function (e) { toast(errMsg(e), true); rs.disabled = false; });
+  });
+
+  /* 부문 바꾸기: 쓰던 답변·첨부는 부문별로 따로 보관 */
+  function selectCat(cat) {
+    if (S.cat === cat) return;
+    if (S.cat) { S.ans[S.cat] = collectAnswers(); S.filesBy[S.cat] = S.files; }
+    S.cat = cat;
+    buildQuestions(cat);
+    if (cat) {
+      fillAnswers(S.ans[cat]);
+      S.files = S.filesBy[cat] || [];
+      renderFiles(); pump();
+    }
+    $('#fld-cat').classList.remove('invalid');
+    renderPicker(); updateExists();
+  }
+  $('#cat-pick').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.pk'); if (!b) return;
+    var cat = b.getAttribute('data-cat'); if (cat === S.cat) return;
+    if (S.entryNo) {
+      if (S.dirty && !confirm('저장하지 않은 수정 내용이 있어요. 다른 부문으로 갈까요?')) return;
+      openForm(cat); return;
+    }
+    if (S.verified && (S.status[cat] || {}).submitted) { openForm(cat); return; }
+    selectCat(cat); saveDraft();
+  });
+
+  /* 새로 응모: 랜딩 버튼, 완료 화면의 '다른 부문도 응모하기' */
+  function startNew(cat) {
+    if (FCD.isClosed()) { toast('접수가 마감되었어요.', true); return; }
+    if (S.entryNo) { /* 수정 화면에서 넘어오면 새 응모 상태로 초기화 */
+      S.entryNo = null; S.cat = null; S.filesBy = { A: [], B: [] }; S.files = []; S.formInit = false;
+      $('#questions').innerHTML = '';
+    }
+    S.reqId = null;
+    if (!S.formInit) {
+      S.formInit = true;
+      var dr = readDraft();
+      $('#f-email').value = dr.email || '';
+      fillBase(dr);
+      S.ans = { A: (dr.answers || {}).A || null, B: (dr.answers || {}).B || null };
+      if (!cat && dr.cat) cat = dr.cat;
+      if (hasText(S.ans.A) || hasText(S.ans.B) || FCD.trim(dr.brand)) toast('작성하던 내용을 불러왔어요. (첨부 파일은 다시 올려 주세요)');
+    }
+    if (S.verified) $('#f-email').value = S.email;
+    if (cat && S.cat !== cat) selectCat(cat);
+    else if (!S.cat || !$('#questions').childElementCount) { var c0 = S.cat; S.cat = null; selectCat(c0); }
+    renderPicker(); updateExists();
+    afterOpen();
+    checkEmailQuiet();
+  }
+
+  /* 응모 현황 화면에서 부문 고르기(수정 링크로 들어온 경우 등) */
+  function openForm(cat) {
+    var st = S.status[cat] || {};
+    if (!st.submitted) { startNew(cat); return; }
+    if (S.cat && !S.entryNo) { S.ans[S.cat] = collectAnswers(); S.filesBy[S.cat] = S.files; }
+    S.cat = cat; S.entryNo = null; S.files = [];
+    buildQuestions(cat);
+    busy(true, '응모 내용을 불러오고 있어요');
+    apiS('load', { cat: cat }).then(function (r) {
+      S.entryNo = r.entry.entryNo;
+      $('#f-email').value = S.email;
+      fill(r.entry.data);
+      S.files = (r.entry.files || []).map(function (f) { return { key: ++S.seq, id: f.id, name: f.name, size: f.size, type: f.type, state: 'ok' }; });
+      renderFiles(); renderPicker(); updateExists(); afterOpen();
+    }).catch(function (e) { toast(errMsg(e), true); }).then(function () { busy(false); });
+  }
+  function afterOpen() {
+    S.dirty = false;
+    var ro = S.verified;
+    $('#f-email').readOnly = ro;
+    $('#form-title').textContent = S.entryNo ? '응모 내용 수정' : '응모서 작성';
+    $('#form-meta').innerHTML = S.entryNo ? C.categories[S.cat].name + ' · 응모번호 <b>' + FCD.esc(S.entryNo) + '</b> 수정 중'
+      : '부문 선택부터 제출까지 이 화면에서 한 번에 끝나요.';
+    $('#submit-btn').textContent = S.entryNo ? '수정 내용 저장하기' : '마법 제출하기';
+    $('#submit-note').textContent = '접수 마감 ' + C.deadlineLabel + ' 전까지 메일로 받은 링크에서 언제든 수정할 수 있어요.';
+    $$('.field.invalid').forEach(function (f) { f.classList.remove('invalid'); });
+    updateExists();
+    show('flow', 'form');
   }
 
   function setRadio(name, val) {
@@ -885,17 +1055,26 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     var r = $('input[name="' + name + '"]:checked'); if (!r) return null;
     return r.value === 'true' ? true : r.value === 'false' ? false : r.value;
   }
-  function fill(d) {
-    d = d || {}; var a = d.answers || {}, c = d.consents || {};
+  function fillBase(d) {
+    d = d || {}; var c = d.consents || {};
     $('#f-brand').value = d.brand || ''; $('#f-name').value = d.name || ''; $('#f-phone').value = d.phone || '';
-    $$('.js-text').forEach(function (t) { t.value = a[t.getAttribute('data-q')] || ''; count(t); });
     $('#c-privacy').checked = c.privacy === true;
     setRadio('disclose', c.disclose);
     $('#c-awards').checked = c.awards === true;
   }
-  function collect() {
+  function fillAnswers(a) {
+    a = a || {};
+    $$('.js-text').forEach(function (t) { t.value = a[t.getAttribute('data-q')] || ''; count(t); });
+  }
+  function fill(d) { fillBase(d); fillAnswers((d || {}).answers); }
+  function collectAnswers() {
     var answers = {};
     $$('.js-text').forEach(function (t) { answers[t.getAttribute('data-q')] = t.value; });
+    return answers;
+  }
+  function hasText(a) { return !!a && Object.keys(a).some(function (k) { return FCD.trim(a[k]); }); }
+  function collect() {
+    var answers = collectAnswers();
     return {
       brand: $('#f-brand').value, name: $('#f-name').value, phone: $('#f-phone').value, answers: answers,
       consents: { privacy: $('#c-privacy').checked, disclose: getRadio('disclose'), awards: $('#c-awards').checked ? true : null }
@@ -906,34 +1085,9 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     if (el) { el.textContent = n.toLocaleString() + ' / ' + C.maxText.toLocaleString(); el.classList.toggle('over', n >= C.maxText); }
   }
 
-  function openForm(cat) {
-    S.cat = cat; S.entryNo = null; S.files = [];
-    buildForm(cat);
-    var st = S.status[cat] || {};
-    if (st.submitted) {
-      busy(true, '응모 내용을 불러오고 있어요');
-      apiS('load', { cat: cat }).then(function (r) {
-        S.entryNo = r.entry.entryNo;
-        fill(r.entry.data);
-        S.files = (r.entry.files || []).map(function (f) { return { key: ++S.seq, id: f.id, name: f.name, size: f.size, type: f.type, state: 'ok' }; });
-        renderFiles(); afterOpen();
-      }).catch(function (e) { toast(errMsg(e), true); }).then(function () { busy(false); });
-    } else {
-      var dr = loadDraft();
-      fill(dr);
-      if (dr) toast('작성하던 내용을 불러왔어요. (첨부 파일은 다시 올려 주세요)');
-      renderFiles(); afterOpen();
-    }
-  }
-  function afterOpen() {
-    S.dirty = false;
-    var c = C.categories[S.cat];
-    $('#form-meta').innerHTML = '작성자 : <b>' + FCD.esc(S.email) + '</b>' + (S.entryNo ? ' · 응모한 내용 <b>수정 중</b>' : '');
-    $('#submit-btn').textContent = S.entryNo ? '수정 내용 저장하기' : '마법 제출하기';
-    $('#submit-note').textContent = '접수 마감 ' + C.deadlineLabel + ' 전까지 메일로 받은 링크에서 언제든 수정할 수 있어요.';
-    $$('.field.invalid').forEach(function (f) { f.classList.remove('invalid'); });
-    show('flow', 'form');
-  }
+  var emailT;
+  $('#f-email').addEventListener('change', checkEmailQuiet);
+  $('#f-email').addEventListener('input', function () { clearTimeout(emailT); emailT = setTimeout(checkEmailQuiet, 1200); });
 
   var draftT;
   $('#entry-form').addEventListener('input', function (ev) {
@@ -989,6 +1143,15 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
 
   var running = 0;
   function pump() {
+    if (!S.cat || !S.files.some(function (f) { return f.state === 'wait'; })) return;
+    /* 첨부는 이메일 세션이 있어야 올라감. 이메일이 없으면 기다렸다가 입력되면 올림 */
+    if (!S.session || (!S.verified && S.email !== emailVal())) {
+      ensureSession().then(pump, function (e) {
+        if (e && e.code === 'NOEMAIL') { $('#err-email').textContent = '첨부 파일을 올리려면 이메일을 먼저 입력해 주세요.'; $('#fld-email').classList.add('invalid'); renderFiles(); }
+        else toast(errMsg(e), true);
+      });
+      return;
+    }
     while (running < 2) {
       var next = S.files.filter(function (f) { return f.state === 'wait'; })[0];
       if (!next) break;
@@ -1014,7 +1177,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     });
   }
   function uploadOne(item) {
-    item.state = 'up'; item.pct = 10; renderFiles();
+    item.state = 'up'; item.pct = 10; item.sess = S.session; renderFiles();
     return compress(item.raw).then(function (file) {
       item.name = file.name; item.size = file.size;
       if (file.size > C.maxFileMB * MB) throw { error: C.maxFileMB + 'MB 초과' };
@@ -1026,7 +1189,9 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
       });
     }).then(function (r) {
       if (S.files.indexOf(item) < 0) return; /* 업로드 중 삭제됨 */
-      item.id = r.file.id; item.state = 'ok'; item.raw = null; renderFiles();
+      /* 올리는 사이 이메일이 바뀌어 세션이 달라졌으면 다시 올림 (원본 파일은 제출 전까지 보관) */
+      if (item.sess !== S.session) { item.state = 'wait'; item.pct = 0; renderFiles(); return; }
+      item.id = r.file.id; item.state = 'ok'; renderFiles();
     }).catch(function (e) {
       item.state = 'err'; item.err = errMsg(e); item.raw = null; renderFiles();
     });
@@ -1036,7 +1201,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     ul.innerHTML = S.files.map(function (f) {
       var ext = FCD.extOf(f.name);
       var vis = f.url ? '<img src="' + f.url + '" alt="">' : '<div class="ficon">' + ICON_FILE + '<em>' + FCD.esc(ext.toUpperCase()) + '</em></div>';
-      var prog = f.state === 'up' || f.state === 'wait' ? '<div class="prog">' + (f.state === 'wait' ? '대기' : '올리는 중') + '<i style="width:' + (f.pct || 0) + '%"></i></div>'
+      var prog = f.state === 'up' || f.state === 'wait' ? '<div class="prog">' + (f.state === 'wait' ? (S.session ? '대기' : '이메일 입력 후<br>올라가요') : '올리는 중') + '<i style="width:' + (f.pct || 0) + '%"></i></div>'
         : f.state === 'err' ? '<div class="prog">' + FCD.esc(f.err || '실패') + '</div>' : '';
       return '<li class="' + (f.state === 'err' ? 'bad' : '') + '" title="' + FCD.esc(f.name) + '">' + vis + prog +
         '<span class="fname">' + FCD.esc(f.name) + '</span>' +
@@ -1050,9 +1215,11 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
   $('#entry-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (S.submitting) return; /* 중복 제출 방지 */
-    if (S.files.some(function (f) { return f.state === 'up' || f.state === 'wait'; })) { toast('파일을 올리는 중이에요. 끝나면 다시 눌러 주세요.'); return; }
     var d = collect(); var ok = okFiles();
-    var errs = FCD.validate(S.cat, d, ok.length);
+    var errs = {};
+    if (!S.cat) errs.cat = '응모 부문을 골라 주세요.';
+    if (!S.verified && !FCD.isEmail(emailVal())) errs.email = '이메일 주소를 정확히 입력해 주세요.';
+    if (S.cat) { var ve = FCD.validate(S.cat, d, ok.length); Object.keys(ve).forEach(function (k) { errs[k] = ve[k]; }); }
     $$('#entry-form .field').forEach(function (f) { f.classList.remove('invalid'); });
     var first = null;
     Object.keys(errs).forEach(function (k) {
@@ -1060,23 +1227,33 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
       if (box && m) { m.textContent = errs[k]; box.classList.add('invalid'); if (!first) first = box; }
     });
     if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('입력하지 않은 항목을 확인해 주세요.', true); return; }
+    if (S.files.some(function (f) { return f.state === 'up' || f.state === 'wait'; })) { toast('파일을 올리는 중이에요. 끝나면 다시 눌러 주세요.'); pump(); return; }
     if (S.files.some(function (f) { return f.state === 'err'; }) && !confirm('올리지 못한 파일은 빼고 제출할까요?')) return;
 
     /* 같은 내용을 다시 누르면 같은 번호로 보내 서버가 한 번만 저장하게 함 */
     if (!S.reqId) S.reqId = FCDApi.newRequestId();
     S.submitting = true; $('#submit-btn').disabled = true;
     busy(true, S.entryNo ? '수정 내용을 저장하고 있어요' : '마법을 보내고 있어요');
-    apiS('submit', { cat: S.cat, data: d, fileIds: ok.map(function (f) { return f.id; }), reqId: S.reqId }).then(function (r) {
-      clearDraft(); S.dirty = false; S.reqId = null;
+    var stale = false;
+    ensureSession().then(function () {
+      /* 방금 이메일이 바뀌어 첨부를 새로 올려야 하면 제출을 멈춤 */
+      if (S.files.some(function (f) { return f.state !== 'ok' && f.state !== 'err'; })) { stale = true; throw { error: '첨부 파일을 다시 올리는 중이에요. 끝나면 다시 눌러 주세요.' }; }
+      return apiS('submit', { cat: S.cat, data: d, fileIds: ok.map(function (f) { return f.id; }), reqId: S.reqId });
+    }).then(function (r) {
+      clearDraft(S.cat); S.dirty = false; S.reqId = null;
       S.status = r.status || S.status; S.last = r;
       S.files.forEach(function (f) { if (f.url) URL.revokeObjectURL(f.url); });
+      S.files = []; S.filesBy[S.cat] = []; S.ans[S.cat] = null;
+      if (!S.entryNo) { fillAnswers({}); renderFiles(); }
+      renderPicker();
       renderDone(r);
     }).catch(function (e) {
       if (e && (e.code === 'NETWORK' || e.code === 'TIMEOUT' || e.code === 'OFFLINE')) {
         toast('제출 결과를 확인하지 못했어요. 연결을 확인한 뒤 같은 버튼을 다시 눌러 주세요. 중복으로 접수되지 않아요.', true);
       } else toast(errMsg(e), true);
-      if (e && e.code === 'EXISTS') { S.status[S.cat] = { submitted: true, entryNo: e.entryNo }; renderCats(); show('flow', 'cat'); }
-    }).then(function () { S.submitting = false; $('#submit-btn').disabled = false; busy(false); });
+      if (e && e.code === 'EXISTS') { S.status[S.cat] = { submitted: true, entryNo: e.entryNo }; renderPicker(); updateExists(); $('#fld-cat').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      if (stale) pump();
+    }).then(function () { S.submitting = false; busy(false); updateExists(); });
   });
 
   /* ---------------- 4. 완료 ---------------- */
@@ -1095,13 +1272,13 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     show('flow', 'done');
   }
   $('#done-actions').addEventListener('click', function (ev) {
-    if (ev.target.closest('.js-other')) openForm(S.cat === 'A' ? 'B' : 'A');
+    if (ev.target.closest('.js-other')) openForm(S.cat === 'A' ? 'B' : 'A'); /* 이메일·브랜드·담당자·연락처는 그대로 */
     if (ev.target.closest('.js-cats')) { renderCats(); show('flow', 'cat'); }
   });
 
   /* ---------------- 이동 ---------------- */
   document.addEventListener('click', function (ev) {
-    if (ev.target.closest('.js-start')) goEmail();
+    if (ev.target.closest('.js-start')) startNew();
     if (ev.target.closest('.js-home')) {
       if (S.dirty && !$('#s-form').hidden && !confirm('작성 중인 내용은 이 기기에 임시 저장돼요. 처음 화면으로 갈까요?')) return;
       S.dirty = false; show('landing');
@@ -1127,6 +1304,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
       $('#testbar').hidden = false;
       if (window.FCD_OUTBOX_URL) $('#testbar a').href = window.FCD_OUTBOX_URL;
     }
+    buildConsents();
     setClosedUI();
     if (window.google && google.script && google.script.url) {
       google.script.url.getLocation(function (loc) { withToken(loc && loc.parameter && loc.parameter.t); });
