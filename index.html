@@ -482,6 +482,18 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,46,0)}50%{box-shadow:0 0 34px 2px rgba(255,214,46,.28)}}
 @keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
 
+/* 마감일 당일(D-DAY) 안내 — 기본은 숨김, 스크립트가 당일에만 보여 줌 */
+.lastday{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px auto 26px;max-width:720px;padding:16px 22px;border-radius:18px;
+  background:linear-gradient(135deg,#C8323C,#E0464F);border:2px solid var(--cta);box-shadow:0 14px 40px rgba(200,50,60,.45);color:#fff;animation:ldpulse 2s ease-in-out infinite}
+.lastday[hidden]{display:none}
+.lastday .ld-tag{flex:none;font-size:15px;font-weight:900;letter-spacing:.04em;color:#5A1010;background:var(--cta);border-radius:99px;padding:5px 12px}
+.lastday .ld-main{font-family:"Noto Serif KR",serif;font-size:30px;font-weight:900;line-height:1.2}
+.lastday .ld-sub{font-size:15.5px;font-weight:700;color:#FFE9A8}
+@keyframes ldpulse{0%,100%{box-shadow:0 14px 40px rgba(200,50,60,.45)}50%{box-shadow:0 14px 52px rgba(255,214,46,.45)}}
+.countdown.today .u.d{display:none}
+.countdown.today .lbl{color:var(--cta);font-weight:800}
+@media (max-width:720px){.lastday{gap:8px;padding:13px 14px;margin:2px 14px 20px}.lastday .ld-main{font-size:23px}.lastday .ld-sub{font-size:13.5px;width:100%}}
+
 /* 카운트다운 */
 .countdown{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
 .countdown:empty{display:none}
@@ -651,6 +663,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
   <div class="topbar"><img src="assets/logo_alpha.png" alt="FC다움"><span class="dday-pill"><i></i>접수 중 · <b class="js-dday">D-12</b></span></div>
   <header class="hero">
     <span class="eyebrow">2026 FCDAUM CONTEST</span>
+    <div class="lastday js-lastday" hidden><span class="ld-tag">D-DAY</span><span class="ld-main">오늘이 마감일이에요</span><span class="ld-sub">12.21(월) 밤 11시 59분 접수 종료 · 1분이면 응모 끝</span></div>
     <h1>
       <span class="pre">우리 브랜드의</span>
       <span class="main"><span><span class="mwrap"><em class="magic">마법 같은 이야기</em><i class="spark s1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></i><i class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></i><i class="spark s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></i></span>를</span><span>들려주세요</span></span>
@@ -869,6 +882,7 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
     <div class="final">
       <h2>올해, 우리 브랜드의<br><em>마법 같은 이야기</em>를 들려주세요</h2>
       <p>접수 기간 12.2(수) – 12.21(월) 23:59 · 참가자 전원 상품권</p>
+      <div class="lastday js-lastday" hidden style="margin-top:22px;margin-bottom:0"><span class="ld-tag">D-DAY</span><span class="ld-main">오늘 밤 마감, 놓치지 마세요</span></div>
       <div class="countdown js-countdown" aria-live="off"></div>
       <div class="cta-wrap">
         <button class="cta big js-start" type="button">1분 응모하고 상품권 받기
@@ -1596,17 +1610,40 @@ footer p{font-size:13px;color:var(--ivory3);margin-top:10px}
       if (left <= 0) html = '<span class="lbl">접수가 마감되었어요</span>';
       else {
         var t = Math.floor(left / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
-        html = '<span class="lbl">접수 마감까지</span><span class="cd">' +
+        html = '<span class="lbl">' + (dd <= 0 ? '오늘 마감까지 남은 시간' : '접수 마감까지') + '</span><span class="cd">' +
           '<span class="u d"><b>' + d + '</b><small>일</small></span>' +
           '<span class="u"><b>' + p2(h) + '</b><small>시간</small></span><span class="sep">:</span>' +
           '<span class="u"><b>' + p2(m) + '</b><small>분</small></span><span class="sep">:</span>' +
           '<span class="u"><b>' + p2(sec) + '</b><small>초</small></span></span>';
       }
-      $$('.js-countdown').forEach(function (el) { el.innerHTML = html; });
+      $$('.js-countdown').forEach(function (el) { el.innerHTML = html; el.classList.toggle('today', left > 0 && dd <= 0); });
+      lastDay(left > 0 && dd <= 0);
       if (left <= 0) {
         clearInterval(tickT);
         var b = $('.now-badge'); if (b) b.hidden = true;
         var pill = $('.dday-pill'); if (pill) pill.innerHTML = '접수 마감';
+      }
+    }
+    /* 마감일 당일에만 문구를 바꾼다. 마감 뒤에는 원래 문구로 돌리고 마감 처리(.js-start 등)에 맡긴다 */
+    var ldOn = null, ldOrig = null;
+    function lastDay(on) {
+      if (on === ldOn) return; ldOn = on;
+      var tkEl = $('.ticker-in'), ring = $('.stamp textPath'), core = $('.stamp .core'), stTxt = $('.st-txt'), note = $('.hero .js-cta-note');
+      if (!ldOrig) ldOrig = { tk: tkEl && tkEl.innerHTML, ring: ring && ring.textContent, core: core && core.innerHTML, st: stTxt && stTxt.innerHTML, note: note && note.textContent,
+        btn: $$('.js-start').map(function (b) { return b.firstChild.nodeValue; }) };
+      $$('.js-lastday').forEach(function (el) { el.hidden = !on; });
+      if (on) {
+        var one = '<div class="tk"><span><b>오늘이 마감일</b></span><i>✦</i><span>12.21(월) 밤 <b>11시 59분</b> 접수 종료</span><i>✦</i><span>지금 응모해도 <b>전원 상품권</b></span><i>✦</i><span><b>1분</b>이면 응모 끝</span><i>✦</i><span>마감 전까지 언제든 수정 가능</span><i>✦</i></div>';
+        if (tkEl) tkEl.innerHTML = one + one;
+        if (ring) ring.textContent = '✦ 오늘 마감 ✦ D-DAY ✦ 오늘 마감 ✦ D-DAY ';
+        if (core) core.innerHTML = '<small>12.21(월)</small><b style="font-family:Pretendard,sans-serif">D-DAY</b><small style="margin:3px 0 0">오늘 마감</small>';
+        if (stTxt) stTxt.innerHTML = '<b>오늘 밤 11시 59분 마감</b><small>지금 응모해도 <b>전원 상품권</b> · 1분이면 끝</small>';
+        if (note) note.textContent = '오늘 밤 11시 59분에 접수가 끝나요 · 회원가입 없이 이메일만 있으면 돼요';
+        $$('.js-start').forEach(function (b) { if (!b.disabled && b.classList.contains('cta')) b.firstChild.nodeValue = '오늘 마감! 지금 바로 응모하기 '; });
+      } else if (ldOrig) {
+        if (tkEl) tkEl.innerHTML = ldOrig.tk; if (ring) ring.textContent = ldOrig.ring; if (core) core.innerHTML = ldOrig.core;
+        if (stTxt) stTxt.innerHTML = ldOrig.st; if (note) note.textContent = ldOrig.note;
+        $$('.js-start').forEach(function (b, i) { if (!b.disabled) b.firstChild.nodeValue = ldOrig.btn[i]; });
       }
     }
     tickT = setInterval(tick, 1000); tick();
