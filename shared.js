@@ -6,9 +6,9 @@
 var FCD = (function () {
   var C = {
     title: 'FC다움 활용사례 콘테스트',
-    deadline: '2026-12-22T00:00:00+09:00', // 12.21(월) 23:59까지 접수 (22일 0시 정각에 마감)
-    deadlineLabel: '12.21(월) 23:59',
-    announceLabel: '12.24(목)',
+    deadline: '2027-01-12T00:00:00+09:00', // 1.11(월) 23:59까지 접수 (12일 0시 정각에 마감). 2026-12-22 연장(원래 12.21)
+    deadlineLabel: '1.11(월) 23:59',
+    announceLabel: '1.15(금)',
     retentionLabel: '2027년 2월 28일',
     maxFiles: 30,
     maxFileMB: 10,
@@ -248,7 +248,7 @@ var FCD = (function () {
       '접수 마감 ' + C.deadlineLabel + ' 전까지 이 버튼으로 몇 번이든 수정할 수 있어요.<br>본인 전용 링크이니 다른 사람에게 전달하지 마세요.</div>' +
       '</td></tr>' +
       '<tr><td style="padding:22px 8px 0;font-size:13px;color:rgba(255,246,229,.55);line-height:1.7;text-align:center">' +
-      '수상작 발표는 ' + C.announceLabel + ' 크리스마스 이브에 공개됩니다.<br>' +
+      '수상작 발표는 ' + C.announceLabel + '에 공개됩니다.<br>' +
       '이 메일은 응모 시 입력하신 주소로 발송된 발신 전용 메일입니다.</td></tr>' +
       '</table></td></tr></table></body></html>';
   }
